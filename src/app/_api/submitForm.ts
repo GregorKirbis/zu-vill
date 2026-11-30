@@ -31,8 +31,9 @@ interface  mutationRequestInput {
 
 export async function submitForm(input: mutationRequestInput): Promise<Request> {
   try {
+    const apiUrl = typeof window !== "undefined" ? "/api/graphql" : `${GRAPHQL_API_URL}/api/graphql`;
 
-    const response = await fetch(`${GRAPHQL_API_URL}/api/graphql`, {
+    const response = await fetch(apiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

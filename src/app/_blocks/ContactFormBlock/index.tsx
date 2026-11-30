@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Page } from "../../../payload/payload-types";
 import { submitForm } from "../../_api/submitForm";
 
@@ -18,10 +18,19 @@ const ContactFormBlock: React.FC<Props & { id?: string; inLayout?: boolean }> = 
     phone: '',
     email: '',
     message: '',
-    productLink: typeof window !== 'undefined' ? window.location.href : '',
+    productLink: '',
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setFormData((prev) => ({
+      ...prev,
+      productLink: window.location.href,
+    }));
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -32,13 +41,19 @@ const ContactFormBlock: React.FC<Props & { id?: string; inLayout?: boolean }> = 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitError(null);
     try {
-      const res = await submitForm(formData);
-      /*alert('Form submitted successfully!');*/
+      await submitForm({
+        ...formData,
+        productLink: formData.productLink || (typeof window !== 'undefined' ? window.location.href : ''),
+      });
       setIsSubmitted(true);
     } catch (error) {
       console.error('Error submitting contact form', error);
-      alert('Failed to submit form');
+      setSubmitError('Pri pošiljanju sporočila je prišlo do napake. Prosimo poskusite ponovno ali nas pokličite na 041 689 395.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -142,6 +157,7 @@ function handleInput(event) {
                 <textarea
                   name="message"
                   rows={4}
+                  required
                   className="form-control"
                   placeholder="Sporočilo"
                   value={formData.message}
@@ -157,9 +173,20 @@ function handleInput(event) {
             name="productLink"
             value={formData.productLink}
           />
+          {submitError && (
+            <div className="col-lg-12 col-md-12 m-b15">
+              <div className="alert alert-danger">{submitError}</div>
+            </div>
+          )}
           <div className="col-lg-12 col-md-12">
-            <button name="submit" type="submit" value="Submit" className="site-button button-md radius-no">
-              <span>Pošlji sporočilo!</span>
+            <button
+              name="submit"
+              type="submit"
+              value="Submit"
+              disabled={isSubmitting}
+              className="site-button button-md radius-no"
+            >
+              <span>{isSubmitting ? "Pošiljam..." : "Pošlji sporočilo!"}</span>
             </button>
           </div>
         </div>
