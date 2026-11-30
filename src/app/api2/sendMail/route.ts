@@ -62,6 +62,7 @@ export async function POST(request: NextRequest) {
 
     const accessToken = await getGmailAccessToken();
 
+    const fromName = process.env.GMAIL_FROM_NAME || "ZU-VIL spletna stran";
     const fromEmail = process.env.GMAIL_FROM || "gregor.kirbis@smallinvasion.com";
     const toEmails =
       process.env.GMAIL_TO || "marko@zu-vil.si, info@zu-vil.si";
@@ -88,7 +89,7 @@ export async function POST(request: NextRequest) {
     `.trim();
 
     const headers = [
-      `From: ${fromEmail}`,
+      `From: ${encodeHeader(fromName)} <${fromEmail}>`,
       `To: ${toEmails}`,
       ...(input.email ? [`Reply-To: ${String(input.email).replace(/[\r\n]/g, "")}`] : []),
       `Subject: ${encodeHeader(subject)}`,
