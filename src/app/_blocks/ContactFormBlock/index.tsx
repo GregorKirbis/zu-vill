@@ -6,10 +6,11 @@ import { submitForm } from "../../_api/submitForm";
 
 type Props = Extract<Page["layout"][0], { blockType: "contactFormBlock" }>;
 
-const ContactFormBlock: React.FC<Props & { id?: string }> = ({
+const ContactFormBlock: React.FC<Props & { id?: string; inLayout?: boolean }> = ({
   heading,
   description,
   successMessage,
+  inLayout = false,
 }) => {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -17,7 +18,7 @@ const ContactFormBlock: React.FC<Props & { id?: string }> = ({
     phone: '',
     email: '',
     message: '',
-    productLink: 'asdf',
+    productLink: typeof window !== 'undefined' ? window.location.href : '',
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -56,7 +57,7 @@ function handleInput(event) {
     event.target.setCustomValidity("");
 }
 
-  return (
+  const formElement = (
     <form className="inquiry-form wow fadeInUp" data-wow-delay="0.2s" onSubmit={handleSubmit}>
       <h3 className="title-box font-weight-300 m-t0 m-b10">{heading}<span className="bg-primary"></span></h3>
       <p>{description}</p>
@@ -116,7 +117,7 @@ function handleInput(event) {
               </div>
             </div>
           </div>
-          <div className="col-lg-12 col-md-12">
+          <div className="col-lg-6 col-md-6">
             <div className="form-group">
               <div className="input-group">
                 <span className="input-group-addon"><i className="ti-email text-primary"></i></span>
@@ -157,7 +158,7 @@ function handleInput(event) {
             value={formData.productLink}
           />
           <div className="col-lg-12 col-md-12">
-            <button name="submit" type="submit" value="Submit" className="site-button button-md">
+            <button name="submit" type="submit" value="Submit" className="site-button button-md radius-no">
               <span>Pošlji sporočilo!</span>
             </button>
           </div>
@@ -168,6 +169,31 @@ function handleInput(event) {
        </div>
       )}
     </form>
+  );
+
+  if (inLayout) {
+    return formElement;
+  }
+
+  return (
+    <div className="section-full content-inner bg-gray">
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-lg-10 col-md-12">
+            <div
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e9ecef",
+                borderTop: "3px solid #ff5e14",
+                padding: "36px 40px",
+              }}
+            >
+              {formElement}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

@@ -57,7 +57,7 @@ export const LayoutBlock: React.FC<Props & { id?: string; }> = (props) => {
 
                   if (Block) {
                     return (
-                      <Block key={index} id={toKebabCase(blockName)} {...(block as any)} />
+                      <Block key={index} id={toKebabCase(blockName)} {...(block as any)} inLayout={true} />
                     );
                   }
                 }
@@ -76,7 +76,7 @@ export const LayoutBlock: React.FC<Props & { id?: string; }> = (props) => {
 
                 if (Block) {
                   return (
-                    <Block key={index} id={toKebabCase(blockName)} {...(block as any)} />
+                    <Block key={index} id={toKebabCase(blockName)} {...(block as any)} inLayout={true} />
                   );
                 }
               }

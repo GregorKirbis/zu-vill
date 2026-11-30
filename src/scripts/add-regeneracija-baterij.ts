@@ -135,6 +135,15 @@ async function run() {
           },
         ],
       },
+      {
+        blockType: "contactFormBlock",
+        blockName: "Kontaktni obrazec",
+        heading: "POVPRAŠEVANJE ZA REGENERACIJO BATERIJE",
+        description:
+          "Želite preveriti, ali je regeneracija primerna za vašo trakcijsko baterijo? Izpolnite spodnji obrazec in odgovorili vam bomo v najkrajšem možnem času.",
+        successMessage:
+          "Hvala za vaše povpraševanje! Vaše sporočilo smo uspešno prejeli in vam bomo odgovorili v najkrajšem možnem času.",
+      },
     ] as any,
   };
 
