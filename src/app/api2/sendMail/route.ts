@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     const fromEmail = process.env.GMAIL_FROM || "gregor.kirbis@smallinvasion.com";
     const toEmails =
-      process.env.GMAIL_TO || "marko@zu-vil.si, info@zu-vil.si, gregor.kirbis@gmail.com";
+      process.env.GMAIL_TO || "marko@zu-vil.si, info@zu-vil.si";
     const subject = "Povpraševanje preko spletne strani";
 
     const firstName = escapeHtml(input.firstName);
